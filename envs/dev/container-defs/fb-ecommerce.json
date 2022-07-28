@@ -14,7 +14,7 @@
         "logDriver": "awsfirelens",
         "options": {
           "Name": "Example",
-          "apikey": "15b65efe4a3333ce6edd9dc155cffadd",
+          "apikey": "00000000000",
           "provider": "ecs",
           "dd_service": "Example-ecommerce",
           "Host": "http-intake.logs.Examplehq.com",
