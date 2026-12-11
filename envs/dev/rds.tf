@@ -7,7 +7,7 @@ resource "aws_db_subnet_group" "private-db-subnets" {
 //All RDS clusters for each service
 //****START example SERVICE01 RDS CONFIG****
 resource "aws_rds_cluster" "Example-service01-dev" {
-  cluster_identifier           = "Example-service01-dev"
+  cluster_identifier           = "example-service01-dev"
   db_subnet_group_name         = aws_db_subnet_group.private-db-subnets.name
   engine                       = "aurora-postgresql"
   engine_version               = "12.8"
@@ -23,7 +23,7 @@ resource "aws_rds_cluster" "Example-service01-dev" {
 }
 
 resource "aws_rds_cluster_instance" "Example-service01-dev-instance-1" {
-  identifier           = "Example-service01-dev-1"
+  identifier           = "example-service01-dev-1"
   cluster_identifier   = aws_rds_cluster.Example-service01-dev.id
   instance_class       = "db.t4g.medium"
   engine               = aws_rds_cluster.Example-service01-dev.engine
@@ -34,7 +34,7 @@ resource "aws_rds_cluster_instance" "Example-service01-dev-instance-1" {
 //****END example SERVICE01 RDS CONFIG****
 //****START example SERVICE02 RDS CONFIG****
 resource "aws_rds_cluster" "Example-service02-dev" {
-  cluster_identifier           = "Example-service02-dev"
+  cluster_identifier           = "example-service02-dev"
   db_subnet_group_name         = aws_db_subnet_group.private-db-subnets.name
   engine                       = "aurora-postgresql"
   engine_version               = "12.8"
@@ -49,7 +49,7 @@ resource "aws_rds_cluster" "Example-service02-dev" {
   vpc_security_group_ids       = [aws_security_group.Example-dev-postgres.id]
 }
 resource "aws_rds_cluster_instance" "Example-service02-dev-instance-1" {
-  identifier           = "Example-service02-dev-1"
+  identifier           = "example-service02-dev-1"
   cluster_identifier   = aws_rds_cluster.Example-service02-dev.id
   instance_class       = "db.t4g.medium"
   engine               = aws_rds_cluster.Example-service02-dev.engine
@@ -60,7 +60,7 @@ resource "aws_rds_cluster_instance" "Example-service02-dev-instance-1" {
 //****END example SERVICE02 RDS CONFIG****
 //****START example SERVICE03 RDS CONFIG****
 resource "aws_rds_cluster" "Example-service03-dev" {
-  cluster_identifier           = "Example-service03-dev"
+  cluster_identifier           = "example-service03-dev"
   db_subnet_group_name         = aws_db_subnet_group.private-db-subnets.name
   engine                       = "aurora-postgresql"
   engine_version               = "12.8"
@@ -76,7 +76,7 @@ resource "aws_rds_cluster" "Example-service03-dev" {
 }
 
 resource "aws_rds_cluster_instance" "Example-service03-dev-instance-1" {
-  identifier           = "Example-service03-dev-1"
+  identifier           = "example-service03-dev-1"
   cluster_identifier   = aws_rds_cluster.Example-service03-dev.id
   instance_class       = "db.t4g.medium"
   engine               = aws_rds_cluster.Example-service03-dev.engine

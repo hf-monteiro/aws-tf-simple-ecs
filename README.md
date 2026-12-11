@@ -55,7 +55,6 @@ envs/dev/
 ├── ecr.tf               # ECR repositories
 ├── s3.tf                # S3 buckets (per service)
 ├── sqs.tf               # SQS queue
-├── ec2.tf               # Bastion/utility EC2 (optional)
 ├── vars.tf              # Input variables
 ├── container-defs/      # ECS container definition JSON files
 └── policy-docs/         # IAM task policies per service
