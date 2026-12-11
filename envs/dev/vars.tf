@@ -1,18 +1,18 @@
 data "aws_secretsmanager_secret" "secrets" {
-  name = "dev/Example-example"
+  name = "dev/example-example"
 }
 data "aws_secretsmanager_secret_version" "current" {
   secret_id = data.aws_secretsmanager_secret.secrets.id
 }
 data "aws_secretsmanager_secret" "service01" {
-  name = "dev/Example-service02"
+  name = "dev/example-service02"
 }
 
 data "aws_secretsmanager_secret_version" "ecom-current" {
   secret_id = data.aws_secretsmanager_secret.service01.id
 }
 data "aws_acm_certificate" "dev-cert" {
-  domain = "dev.Exampleonline.com"
+  domain = "dev.exampleonline.com"
 }
 variable "account" {
   type    = string

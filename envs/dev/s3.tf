@@ -1,7 +1,7 @@
 //S3 Buckets creation 
 //****START SERVICE01 BUCKET****
 resource "aws_s3_bucket" "Example-service01-bucket" {
-  bucket = "Example-bucket01"
+  bucket = "example-bucket01"
 }
 
 resource "aws_s3_bucket_acl" "Example-service01-bucket-acl" {
@@ -11,7 +11,7 @@ resource "aws_s3_bucket_acl" "Example-service01-bucket-acl" {
 //****END SERVICE01 BUCKET
 //****START  SERVICE02 BUCKET****
 resource "aws_s3_bucket" "Example-service02-bucket" {
-  bucket = "Example-bucket02"
+  bucket = "example-bucket02"
 }
 
 resource "aws_s3_bucket_acl" "Example-service02-bucket-acl" {
@@ -21,7 +21,7 @@ resource "aws_s3_bucket_acl" "Example-service02-bucket-acl" {
 //****END SERVICE02 BUCKET
 //****START SERVICE03 BUCKET****
 resource "aws_s3_bucket" "Example-service03-bucket" {
-  bucket = "Example-bucket03"
+  bucket = "example-bucket03"
 }
 
 resource "aws_s3_bucket_acl" "Example-service03-bucket-acl" {

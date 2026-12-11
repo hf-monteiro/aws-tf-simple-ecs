@@ -1,6 +1,6 @@
 //****START MAIN ECS CONFIGURATION****
 resource "aws_ecs_cluster" "dev-cluster" {
-  name = "Example-dev-cluster"
+  name = "example-dev-cluster"
 
   setting {
     name  = "containerInsights"
@@ -9,7 +9,7 @@ resource "aws_ecs_cluster" "dev-cluster" {
 }
 
 resource "aws_iam_role" "ecs-task-execution-role" {
-  name = "Example-ecs-task-execution-role"
+  name = "example-ecs-task-execution-role"
 
   assume_role_policy = <<-EOF
         {
@@ -47,7 +47,7 @@ resource "aws_iam_role_policy_attachment" "ecs-task-execution-role-addons-attach
 //****START ECS CONFIGURATION FOR EACH SPECIFIC SERVICE****
 //****START SERVICE01****
 resource "aws_iam_role" "Example-service01-dev-task-role" {
-  name = "Example-service01-task-role"
+  name = "example-service01-task-role"
 
   assume_role_policy = <<-EOF
         {
@@ -67,10 +67,10 @@ resource "aws_iam_role" "Example-service01-dev-task-role" {
 }
 
 resource "aws_iam_policy" "Example-service01-dev-task-policy" {
-  name        = "Example-service01-dev-task-policy"
+  name        = "example-service01-dev-task-policy"
   path        = "/"
-  description = "Grants permissions needed by the Example service01 tasks/service"
-  policy      = templatefile("policy-docs/Example-service01-dev-task-policy.tftpl", { bucketARN = aws_s3_bucket.Example-service01-bucket.arn })
+  description = "Grants permissions needed by the example service01 tasks/service"
+  policy      = templatefile("policy-docs/service01-dev-task-policy.tftpl", { bucketARN = aws_s3_bucket.Example-service01-bucket.arn })
 }
 
 resource "aws_iam_role_policy_attachment" "Example-service01-dev-task-policy-attachment" {
@@ -79,18 +79,18 @@ resource "aws_iam_role_policy_attachment" "Example-service01-dev-task-policy-att
 }
 resource "aws_ecs_task_definition" "Example-service01-dev" {
 
-  family                   = "Example-service01-dev"
+  family                   = "example-service01-dev"
   task_role_arn            = aws_iam_role.Example-service01-dev-task-role.arn
   execution_role_arn       = aws_iam_role.ecs-task-execution-role.arn
   network_mode             = "awsvpc"
   cpu                      = "256"
   memory                   = "512"
   requires_compatibilities = ["FARGATE"]
-  container_definitions    = file("container-defs/Example-service01.json")
+  container_definitions    = file("container-defs/service01.json")
 }
 
 resource "aws_lb_target_group" "Example-service01-dev-tg" {
-  name        = "Example-service01-dev"
+  name        = "example-service01-dev"
   port        = 80
   protocol    = "HTTP"
   target_type = "ip"
@@ -105,7 +105,7 @@ resource "aws_lb_target_group" "Example-service01-dev-tg" {
 }
 
 resource "aws_alb" "Example-service01-dev-lb" {
-  name               = "Example-service01-dev"
+  name               = "example-service01-dev"
   internal           = false
   load_balancer_type = "application"
 
@@ -147,7 +147,7 @@ resource "aws_alb_listener" "Example-service01-dev-https-listener" {
 }
 
 resource "aws_ecs_service" "Example-service01-dev" {
-  name                               = "Example-service01-dev"
+  name                               = "example-service01-dev"
   cluster                            = aws_ecs_cluster.dev-cluster.id
   task_definition                    = aws_ecs_task_definition.Example-service01-dev.arn
   desired_count                      = 1
@@ -173,7 +173,7 @@ resource "aws_ecs_service" "Example-service01-dev" {
 //****END SERVICE01****
 //****START SERVICE02****
 resource "aws_iam_role" "Example-service02-dev-task-role" {
-  name = "Example-service02-task-role"
+  name = "example-service02-task-role"
 
   assume_role_policy = <<-EOF
         {
@@ -192,10 +192,10 @@ resource "aws_iam_role" "Example-service02-dev-task-role" {
         EOF
 }
 resource "aws_iam_policy" "Example-service02-dev-task-policy" {
-  name        = "Example-service02-dev-task-policy"
+  name        = "example-service02-dev-task-policy"
   path        = "/"
-  description = "Grants permissions needed by the Example Service tasks/service"
-  policy      = templatefile("policy-docs/Example-service02-dev-task-policy.tftpl", { queueARN = aws_sqs_queue.service02-dev.arn })
+  description = "Grants permissions needed by the example Service tasks/service"
+  policy      = templatefile("policy-docs/service02-dev-task-policy.tftpl", { queueARN = aws_sqs_queue.service02-dev.arn })
 }
 
 resource "aws_iam_role_policy_attachment" "Example-service02-dev-task-policy-attachment" {
@@ -203,7 +203,7 @@ resource "aws_iam_role_policy_attachment" "Example-service02-dev-task-policy-att
   policy_arn = aws_iam_policy.Example-service02-dev-task-policy.arn
 }
 resource "aws_ecs_task_definition" "Example-service02-dev" {
-  family                   = "Example-service02-dev"
+  family                   = "example-service02-dev"
   task_role_arn            = aws_iam_role.Example-service02-dev-task-role.arn
   execution_role_arn       = aws_iam_role.ecs-task-execution-role.arn
   network_mode             = "awsvpc"
@@ -213,7 +213,7 @@ resource "aws_ecs_task_definition" "Example-service02-dev" {
   container_definitions    = file("container-defs/service02.json")
 }
 resource "aws_lb_target_group" "Example-service02-dev-tg" {
-  name        = "Example-service02-dev"
+  name        = "example-service02-dev"
   port        = 80
   protocol    = "HTTP"
   target_type = "ip"
@@ -228,7 +228,7 @@ resource "aws_lb_target_group" "Example-service02-dev-tg" {
 }
 
 resource "aws_alb" "Example-service02-dev-lb" {
-  name               = "Example-service02-dev"
+  name               = "example-service02-dev"
   internal           = false
   load_balancer_type = "application"
 
@@ -267,7 +267,7 @@ resource "aws_alb_listener" "Example-service02-dev-https-listener" {
   }
 }
 resource "aws_ecs_service" "Example-service02-dev" {
-  name                               = "Example-service02-dev"
+  name                               = "example-service02-dev"
   cluster                            = aws_ecs_cluster.dev-cluster.id
   task_definition                    = aws_ecs_task_definition.Example-service02-dev.arn
   desired_count                      = 1
@@ -293,7 +293,7 @@ resource "aws_ecs_service" "Example-service02-dev" {
 //****END SERVICE02 ###
 //****START SERVICE03****
 resource "aws_iam_role" "Example-service03-dev-task-role" {
-  name = "Example-service03-ecs-task-role"
+  name = "example-service03-ecs-task-role"
 
   assume_role_policy = <<-EOF
         {
@@ -313,10 +313,10 @@ resource "aws_iam_role" "Example-service03-dev-task-role" {
 }
 
 resource "aws_iam_policy" "Example-service03-dev-task-policy" {
-  name        = "Example-service03-dev-task-policy"
+  name        = "example-service03-dev-task-policy"
   path        = "/"
-  description = "Grants permissions needed by the Example service03 Service tasks/service"
-  policy      = templatefile("policy-docs/Example-service03-dev-task-policy.tftpl", { bucketARN = aws_s3_bucket.Example-service03-bucket.arn })
+  description = "Grants permissions needed by the example service03 Service tasks/service"
+  policy      = templatefile("policy-docs/service03-dev-task-policy.tftpl", { bucketARN = aws_s3_bucket.Example-service03-bucket.arn })
 }
 
 resource "aws_iam_role_policy_attachment" "Example-service03-dev-task-policy-attachment" {
@@ -325,18 +325,18 @@ resource "aws_iam_role_policy_attachment" "Example-service03-dev-task-policy-att
 }
 resource "aws_ecs_task_definition" "Example-service03-dev" {
 
-  family                   = "Example-service03-dev"
+  family                   = "example-service03-dev"
   task_role_arn            = aws_iam_role.Example-service03-dev-task-role.arn
   execution_role_arn       = aws_iam_role.ecs-task-execution-role.arn
   network_mode             = "awsvpc"
   cpu                      = "256"
   memory                   = "512"
   requires_compatibilities = ["FARGATE"]
-  container_definitions    = file("container-defs/Example-service03.json")
+  container_definitions    = file("container-defs/service03.json")
 }
 
 resource "aws_lb_target_group" "Example-service03-dev-tg" {
-  name        = "Example-service03-dev"
+  name        = "example-service03-dev"
   port        = 80
   protocol    = "HTTP"
   target_type = "ip"
@@ -351,7 +351,7 @@ resource "aws_lb_target_group" "Example-service03-dev-tg" {
 }
 
 resource "aws_alb" "Example-service03-dev-lb" {
-  name               = "Example-service03-dev"
+  name               = "example-service03-dev"
   internal           = false
   load_balancer_type = "application"
 
@@ -393,7 +393,7 @@ resource "aws_alb_listener" "Example-service03-dev-https-listener" {
 }
 
 resource "aws_ecs_service" "Example-service03-dev" {
-  name                               = "Example-service03service-dev"
+  name                               = "example-service03service-dev"
   cluster                            = aws_ecs_cluster.dev-cluster.id
   task_definition                    = aws_ecs_task_definition.Example-service03-dev.arn
   desired_count                      = 1

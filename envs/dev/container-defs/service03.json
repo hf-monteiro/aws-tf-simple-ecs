@@ -1,7 +1,7 @@
 [
     {
-      "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/Example-example:dev",
-      "name": "Example-example-dev",
+      "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/example-example:dev",
+      "name": "example-example-dev",
       "essential": true,
       "portMappings": [
         {
@@ -16,47 +16,47 @@
           "Name": "Example",
           "apikey": "0000000000000000",
           "provider": "ecs",
-          "dd_service": "Example-example",
+          "dd_service": "example-example",
           "Host": "http-intake.logs.Examplehq.com",
           "TLS": "on",
           "dd_source": "spring",
-          "dd_tags": "project:fluentbit,env:dev,service:Example-example"
+          "dd_tags": "project:fluentbit,env:dev,service:example-example"
         }
       },
       "secrets": [
         {
           "name": "DATABASE_PASSWORD",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-example/database_password"
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-example/database_password"
         },
         {
           "name": "DATABASE_PORT",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-example/database_port"
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-example/database_port"
         },
         {
           "name": "DATABASE_SERVER",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-example/database_server"
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-example/database_server"
         },
         {
           "name": "DATABASE_USERNAME",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-example/database_username"
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-example/database_username"
         },
         {
           "name": "Example_KEY",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-example/Example_key"
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-example/example_key"
         },
         {
           "name": "examplePO_CLIENT",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-example/examplepo_client"
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-example/examplepo_client"
         },
         {
           "name": "examplePO_SECRET",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-example/examplepo_secret"
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-example/examplepo_secret"
         }
       ],
       "environment": [
         {
           "name": "AWS_BUCKET",
-          "value": "Example-example-labels"
+          "value": "example-example-labels"
         },
         {
           "name": "AWS_URL",
@@ -86,7 +86,7 @@
     },
     {
       "image": "Example/agent:latest",
-      "name": "Example-agent",
+      "name": "example-agent",
       "essential": true,
       "portMappings": [
         {

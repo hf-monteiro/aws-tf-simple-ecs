@@ -1,7 +1,7 @@
 [
     {
-      "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/Example-service01:develop",
-      "name": "Example-service01-dev",
+      "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/example-service01:develop",
+      "name": "example-service01-dev",
       "essential": true,
       "portMappings": [
         {
@@ -16,61 +16,61 @@
           "Name": "Example",
           "apikey": "00000000000",
           "provider": "ecs",
-          "dd_service": "Example-service01",
+          "dd_service": "example-service01",
           "Host": "http-intake.logs.Examplehq.com",
           "TLS": "on",
           "dd_source": "spring",
-          "dd_tags": "project:fluentbit,env:dev,service:Example-service01"
+          "dd_tags": "project:fluentbit,env:dev,service:example-service01"
         }
       },
       "secrets":[
         {
             "name": "APPLICATION_KEYS",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/APPLICATION_KEYS"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/APPLICATION_KEYS"
           },
           {
             "name": "AWS_KEY",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/AWS_KEY"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/AWS_KEY"
           },
           {
             "name": "AWS_SECRET",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/AWS_SECRET"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/AWS_SECRET"
           },
           {
             "name": "AWS_URL",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/AWS_URL"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/AWS_URL"
           },
           {
             "name": "DATABASE_PASSWORD",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/DATABASE_PASSWORD"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/DATABASE_PASSWORD"
           },
           {
             "name": "DATABASE_PORT",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/DATABASE_PORT"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/DATABASE_PORT"
           },
           {
             "name": "DATABASE_SERVER",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/DATABASE_SERVER"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/DATABASE_SERVER"
           },
           {
             "name": "DATABASE_USERNAME",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/DATABASE_USERNAME"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/DATABASE_USERNAME"
           },
           {
             "name": "DD_API_KEY",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/DD_API_KEY"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/DD_API_KEY"
           },
           {
             "name": "Example_KEY",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/Example_KEY"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/example_KEY"
           },
           {
             "name": "Example_URL",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/Example_URL"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/example_URL"
           },
           {
             "name": "SQS_URL",
-            "valuefrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service01/SQS_URL"
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service01/SQS_URL"
           }
     ],
     "environment":[
@@ -94,7 +94,7 @@
     },
         {
             "image": "Example/agent:latest",
-            "name": "Example-agent",
+            "name": "example-agent",
             "essential": true,
             "portMappings": [
               {

@@ -7,9 +7,9 @@
                 "secretsmanager:GetSecretValue"
             ],
             "Resource": [
-                "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example01-*",
-                "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example02-*",
-                "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example03-*"
+                "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example01-*",
+                "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example02-*",
+                "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example03-*"
             ]
         }
     ]
