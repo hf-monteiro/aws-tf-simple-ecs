@@ -5,5 +5,5 @@ locals {
 
 resource "aws_ecr_repository" "dev-repos" {
   for_each = toset(local.services)
-  name     = "Example-${each.value}-dev"
+  name     = "example-${each.value}-dev"
 }

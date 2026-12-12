@@ -1,7 +1,7 @@
 [
     {
-        "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/Example-service02:dev",
-        "name": "Example-service02-dev",
+        "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/example-service02:dev",
+        "name": "example-service02-dev",
         "essential": true,
         "portMapphings": [
             {
@@ -16,37 +16,37 @@
                 "Name": "Example",
                 "apikey": "000000000000000000",
                 "provider": "ecs",
-                "dd_service": "Example-service02",
+                "dd_service": "example-service02",
                 "Host": "http-intake.logs.Examplehq.com",
                 "TLS": "on",
                 "dd_source": "spring",
-                "dd_tags": "project:fluentbit,env:dev,service:Example-service02"
+                "dd_tags": "project:fluentbit,env:dev,service:example-service02"
             }
         },
         "secrets": [
             {
                 "name": "APPLICATION_KEYS",
-                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service02/APPLICATION_KEYS"
+                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service02/APPLICATION_KEYS"
             },
             {
                 "name": "DATABASE_PASSWORD",
-                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service02/DATABASE_PASSWORD"
+                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service02/DATABASE_PASSWORD"
             },
             {
                 "name": "DATABASE_PORT",
-                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service02/DATABASE_PORT"
+                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service02/DATABASE_PORT"
             },
             {
                 "name": "DATABASE_SERVER",
-                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service02/DATABASE_SERVER"
+                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service02/DATABASE_SERVER"
             },
             {
                 "name": "DATABASE_USERNAME",
-                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service02/DATABASE_USERNAME"
+                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service02/DATABASE_USERNAME"
             },
             {
                 "name": "Example_KEY",
-                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/Example-service02/Example_KEY"
+                "valueFrom": "arn:aws:secretsmanager:us-east-1:000000000000:secret:dev/example-service02/example_KEY"
             }
         ],
         "environment": [
