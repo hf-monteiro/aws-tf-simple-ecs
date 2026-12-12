@@ -86,14 +86,14 @@ resource "aws_route" "default-private-route" {
 resource "aws_route_table_association" "public-route-association" {
   for_each = var.public-subnets
 
-  subnet_id      = aws_subnet.public-subnets["${each.key}"].id
+  subnet_id      = aws_subnet.public-subnets[each.key].id
   route_table_id = aws_route_table.public-route-table.id
 }
 
 resource "aws_route_table_association" "private-route-association" {
   for_each = var.private-subnets
 
-  subnet_id      = aws_subnet.private-subnets["${each.key}"].id
+  subnet_id      = aws_subnet.private-subnets[each.key].id
   route_table_id = aws_route_table.private-route-table.id
 }
 //****END MAIN VPC CONFIG****
