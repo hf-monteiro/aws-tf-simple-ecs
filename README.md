@@ -1,5 +1,7 @@
 # ECS/RDS Environment Lab
 
+[![CI](https://github.com/hf-monteiro/aws-tf-simple-ecs/actions/workflows/ci.yml/badge.svg)](https://github.com/hf-monteiro/aws-tf-simple-ecs/actions/workflows/ci.yml)
+
 A Terraform lab environment showing ECS Fargate with multiple services, Aurora PostgreSQL, ECR, S3, SQS, VPC routing, security groups, and Secrets Manager integration.
 
 ## Architecture
