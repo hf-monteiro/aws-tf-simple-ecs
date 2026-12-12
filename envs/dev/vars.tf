@@ -1,22 +1,18 @@
 data "aws_secretsmanager_secret" "secrets" {
-  name = "dev/Example-example"
+  name = "dev/example-example"
 }
 data "aws_secretsmanager_secret_version" "current" {
   secret_id = data.aws_secretsmanager_secret.secrets.id
 }
 data "aws_secretsmanager_secret" "service01" {
-  name = "dev/Example-service02"
+  name = "dev/example-service02"
 }
 
 data "aws_secretsmanager_secret_version" "ecom-current" {
   secret_id = data.aws_secretsmanager_secret.service01.id
 }
 data "aws_acm_certificate" "dev-cert" {
-  domain = "dev.Exampleonline.com"
-}
-variable "account" {
-  type    = string
-  default = "000000000000"
+  domain = "dev.exampleonline.com"
 }
 variable "public-subnets" {
   type = map(any)
@@ -55,45 +51,5 @@ variable "private-subnets" {
     }
   }
 
-}
-
-variable "broker_name" {
-  default = "service03-service"
-}
-
-variable "engine_version" {
-  default = "3.8.6"
-}
-
-variable "engine_type" {
-  default = "RabbitMQ"
-}
-
-variable "host_instance_type" {
-  default = "mq.m5.large"
-}
-
-variable "username" {
-  default = "mymquser"
-}
-
-variable "password" {
-  default = "mymqpassword"
-}
-
-variable "deployment_mode" {
-  default = "CLUSTER_MULTI_AZ"
-}
-
-variable "publicly_accessible" {
-  default = true
-}
-
-variable "mq_cluster_instance_count" {
-  default = "1"
-}
-
-variable "storage_type" {
-  default = "ebs"
 }
 

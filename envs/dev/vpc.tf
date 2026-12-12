@@ -4,7 +4,7 @@ resource "aws_vpc" "Example-dev" {
   cidr_block       = "172.42.0.0/16"
   instance_tenancy = "default"
   tags = {
-    Name = "Example-dev"
+    Name = "example-dev"
   }
 }
 
@@ -16,7 +16,7 @@ resource "aws_subnet" "public-subnets" {
   vpc_id            = aws_vpc.Example-dev.id
 
   tags = {
-    Name = "Exampledev-subnet-${each.key}"
+    Name = "exampledev-subnet-${each.key}"
   }
 }
 
@@ -28,7 +28,7 @@ resource "aws_subnet" "private-subnets" {
   vpc_id            = aws_vpc.Example-dev.id
 
   tags = {
-    Name = "Exampledev-subnet-${each.key}"
+    Name = "exampledev-subnet-${each.key}"
   }
 }
 
@@ -36,12 +36,12 @@ resource "aws_internet_gateway" "gw" {
   vpc_id = aws_vpc.Example-dev.id
 
   tags = {
-    Name = "Example-dev-igw"
+    Name = "example-dev-igw"
   }
 }
 
 resource "aws_eip" "nat_gateway_eip" {
-  vpc = true
+  domain = "vpc"
   depends_on = [
     aws_internet_gateway.gw
   ]
@@ -86,14 +86,14 @@ resource "aws_route" "default-private-route" {
 resource "aws_route_table_association" "public-route-association" {
   for_each = var.public-subnets
 
-  subnet_id      = aws_subnet.public-subnets["${each.key}"].id
+  subnet_id      = aws_subnet.public-subnets[each.key].id
   route_table_id = aws_route_table.public-route-table.id
 }
 
 resource "aws_route_table_association" "private-route-association" {
   for_each = var.private-subnets
 
-  subnet_id      = aws_subnet.private-subnets["${each.key}"].id
+  subnet_id      = aws_subnet.private-subnets[each.key].id
   route_table_id = aws_route_table.private-route-table.id
 }
 //****END MAIN VPC CONFIG****
@@ -101,7 +101,7 @@ resource "aws_route_table_association" "private-route-association" {
 //****START SECURITY GROUPS****
 //This section contains all of the security groups used in the VPC.
 resource "aws_security_group" "Example-dev-lbs" {
-  name        = "Example-dev-lbs"
+  name        = "example-dev-lbs"
   description = "Security group for use with load balancers in the public subnets"
   vpc_id      = aws_vpc.Example-dev.id
 
@@ -135,7 +135,7 @@ resource "aws_security_group_rule" "allow-http-to-lbs" {
 }
 
 resource "aws_security_group" "Example-ecs-dev" {
-  name        = "Example-ecs-dev"
+  name        = "example-ecs-dev"
   description = "Security group to use for Fargate ECS services"
   vpc_id      = aws_vpc.Example-dev.id
 
@@ -157,7 +157,7 @@ resource "aws_security_group_rule" "allow-lbs-to-ecs-http" {
   security_group_id        = aws_security_group.Example-ecs-dev.id
 }
 resource "aws_security_group" "Example-dev-postgres" {
-  name        = "Example-dev-postgres"
+  name        = "example-dev-postgres"
   description = "Security group for use with Postgres databases"
   vpc_id      = aws_vpc.Example-dev.id
 
