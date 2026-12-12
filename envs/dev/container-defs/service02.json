@@ -1,6 +1,6 @@
 [
     {
-        "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/example-service02:dev",
+        "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/example-service02-dev:latest",
         "name": "example-service02-dev",
         "essential": true,
         "portMapphings": [

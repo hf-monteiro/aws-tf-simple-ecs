@@ -10,7 +10,7 @@ resource "aws_rds_cluster" "Example-service01-dev" {
   cluster_identifier           = "example-service01-dev"
   db_subnet_group_name         = aws_db_subnet_group.private-db-subnets.name
   engine                       = "aurora-postgresql"
-  engine_version               = "12.8"
+  engine_version               = "16.4"
   availability_zones           = ["us-east-1a", "us-east-1b", "us-east-1c"]
   database_name                = "service01"
   master_username              = jsondecode(data.aws_secretsmanager_secret_version.current.secret_string)["database_username"]
@@ -37,7 +37,7 @@ resource "aws_rds_cluster" "Example-service02-dev" {
   cluster_identifier           = "example-service02-dev"
   db_subnet_group_name         = aws_db_subnet_group.private-db-subnets.name
   engine                       = "aurora-postgresql"
-  engine_version               = "12.8"
+  engine_version               = "16.4"
   availability_zones           = ["us-east-1a", "us-east-1b", "us-east-1c"]
   database_name                = "postgres"
   master_username              = jsondecode(data.aws_secretsmanager_secret_version.ecom-current.secret_string)["DATABASE_USERNAME"]
@@ -63,7 +63,7 @@ resource "aws_rds_cluster" "Example-service03-dev" {
   cluster_identifier           = "example-service03-dev"
   db_subnet_group_name         = aws_db_subnet_group.private-db-subnets.name
   engine                       = "aurora-postgresql"
-  engine_version               = "12.8"
+  engine_version               = "16.4"
   availability_zones           = ["us-east-1a", "us-east-1b", "us-east-1c"]
   database_name                = "service03"
   master_username              = jsondecode(data.aws_secretsmanager_secret_version.current.secret_string)["database_username"]

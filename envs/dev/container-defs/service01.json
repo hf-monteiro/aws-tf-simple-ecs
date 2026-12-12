@@ -1,6 +1,6 @@
 [
     {
-      "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/example-service01:develop",
+      "image": "000000000000.dkr.ecr.us-east-1.amazonaws.com/example-service01-dev:latest",
       "name": "example-service01-dev",
       "essential": true,
       "portMappings": [
@@ -93,7 +93,7 @@
         ]
     },
         {
-            "image": "Example/agent:latest",
+            "image": "public.ecr.aws/datadog/agent:latest",
             "name": "example-agent",
             "essential": true,
             "portMappings": [

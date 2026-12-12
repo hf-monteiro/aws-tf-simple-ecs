@@ -1,6 +1,6 @@
 # ECR creation with for_each
 locals {
-  services = ["example01", "example02", "example03"]
+  services = ["service01", "service02", "service03"]
 }
 
 resource "aws_ecr_repository" "dev-repos" {

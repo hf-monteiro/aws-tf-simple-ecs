@@ -47,7 +47,7 @@ flowchart TD
     Private --> NAT --> Internet
 ```
 
-Each service also has an S3 bucket and an SQS queue that its task role cannot use (a bucket for service 02, queues for services 01 and 03). The ALBs use an existing ACM certificate looked up by domain (`dev.example.com`). The Aurora clusters run PostgreSQL 12.8 with storage encryption, and their master credentials are read from Secrets Manager at plan time.
+Each service also has an S3 bucket and an SQS queue that its task role cannot use (a bucket for service 02, queues for services 01 and 03). The ALBs use an existing ACM certificate looked up by domain (`dev.example.com`). The Aurora clusters run PostgreSQL 16.4 with storage encryption, and their master credentials are read from Secrets Manager at plan time.
 
 ## Repository Structure
 
@@ -72,7 +72,7 @@ envs/dev/
 - S3 bucket `example-dev-terraform-state` for remote state
 - Secrets Manager secrets `dev/example-example` (JSON keys `database_username`, `database_password`) and `dev/example-service02` (keys `DATABASE_USERNAME`, `DATABASE_PASSWORD`), plus the per-variable secrets referenced in `container-defs/`
 - An issued ACM certificate for `dev.example.com`
-- Container images to run: the task definitions point at `000000000000.dkr.ecr.us-east-1.amazonaws.com/example-serviceNN`, while this stack creates ECR repositories named `example-exampleNN-dev`. Update the image URIs in `container-defs/` to match the repositories you push to.
+- Container images pushed to the ECR repositories this stack creates (`example-service01-dev` to `example-service03-dev`, tag `latest`). The task definitions reference account `000000000000`; replace it with yours in `container-defs/`.
 
 ## Usage
 
