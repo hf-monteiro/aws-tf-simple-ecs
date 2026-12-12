@@ -81,3 +81,7 @@ To tear down:
 ```shell
 terraform destroy
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
